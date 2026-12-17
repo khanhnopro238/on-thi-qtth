@@ -9,7 +9,23 @@
   --bg:#f4f1ea; --card:#fff; --ink:#26323a; --muted:#6c7780; --line:#dfe3e0;
   --accent:#2f6f73; --accent-2:#e7f0ee; --ok:#2e8b57; --ok-bg:#e3f4ea; --bad:#c0504d; --bad-bg:#fbe7e6;
   --warn-bg:#fff6dd; --r:14px;
+  --field:#fafaf8; --opt:#fbfbf9; --opt-h:#f3f8f7; --ghost-h:#f2f2ee; --track:#ecefec; --chip:#fff;
+  --ok-ink:#1d5b3a; --bad-ink:#7a2525; --warn-ink:#7a5a00; --warn-line:#e0c060; --on-accent:#fff;
+  --shadow:0 3px 14px rgba(0,0,0,.05); --ring:rgba(47,111,115,.2);
+  color-scheme:light;
 }
+:root[data-theme=dark]{
+  --bg:#121619; --card:#1b2125; --ink:#d9dee0; --muted:#8e989e; --line:#2f383d;
+  --accent:#6fb8b1; --accent-2:#1f3333; --ok:#4fb47e; --ok-bg:#183126; --bad:#e07a76; --bad-bg:#3a1f1f;
+  --warn-bg:#352d16;
+  --field:#161b1e; --opt:#20272b; --opt-h:#24302f; --ghost-h:#252d31; --track:#2a3236; --chip:#20272b;
+  --ok-ink:#9fe0bb; --bad-ink:#f3b3b0; --warn-ink:#f0d48a; --warn-line:#8a7430; --on-accent:#0f1c1d;
+  --shadow:0 3px 14px rgba(0,0,0,.35); --ring:rgba(111,184,177,.3);
+  color-scheme:dark;
+}
+body,.card,.opt,select,input,.grid button{transition:background-color .2s,border-color .2s,color .2s}
+.theme{position:fixed;top:14px;right:14px;z-index:10;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:7px 13px;font:inherit;font-size:.85rem;font-weight:600;cursor:pointer;box-shadow:var(--shadow)}
+.theme:hover{border-color:var(--accent)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;padding:28px 14px 60px}
 .wrap{max-width:760px;margin:0 auto}
@@ -17,10 +33,10 @@ header{text-align:center;margin-bottom:22px}
 header .logo{font-size:2.4rem}
 header h1{font-size:1.7rem;margin-top:4px}
 header p{color:var(--muted);font-size:.92rem}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 26px;box-shadow:0 3px 14px rgba(0,0,0,.05);margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 26px;box-shadow:var(--shadow);margin-bottom:18px}
 label.t{display:block;font-size:.8rem;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
-select,input[type=number]{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:#fafaf8;color:var(--ink)}
-select:focus,input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(47,111,115,.15)}
+select,input[type=number]{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:var(--field);color:var(--ink)}
+select:focus,input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--ring)}
 .g{margin-bottom:16px}
 .row{display:flex;gap:12px;align-items:flex-end}
 .row .g{flex:1}
@@ -29,15 +45,15 @@ select:focus,input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 
 .chk input{width:17px;height:17px;accent-color:var(--accent)}
 .btn{border:none;border-radius:10px;padding:11px 20px;font:inherit;font-weight:600;cursor:pointer;transition:.15s}
 .btn:disabled{opacity:.4;cursor:not-allowed}
-.btn-main{background:var(--accent);color:#fff;width:100%;padding:13px}
+.btn-main{background:var(--accent);color:var(--on-accent);width:100%;padding:13px}
 .btn-main:hover:not(:disabled){filter:brightness(1.08)}
 .btn-nav{background:var(--accent-2);color:var(--accent);min-width:130px}
-.btn-nav:hover:not(:disabled){background:var(--accent);color:#fff}
+.btn-nav:hover:not(:disabled){background:var(--accent);color:var(--on-accent)}
 .btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--muted)}
-.btn-ghost:hover{background:#f2f2ee;color:var(--ink)}
+.btn-ghost:hover{background:var(--ghost-h);color:var(--ink)}
 .hidden{display:none!important}
 .top{display:flex;align-items:center;gap:12px;margin-bottom:8px}
-.bar{flex:1;height:8px;background:#ecefec;border-radius:99px;overflow:hidden}
+.bar{flex:1;height:8px;background:var(--track);border-radius:99px;overflow:hidden}
 .fill{height:100%;background:linear-gradient(90deg,#7fb7b1,var(--accent));width:0;transition:width .3s}
 .count{font-size:.85rem;color:var(--muted);white-space:nowrap}
 .score{display:flex;gap:14px;font-size:.85rem;margin-bottom:16px;color:var(--muted)}
@@ -45,32 +61,34 @@ select:focus,input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 
 .qtext{background:var(--accent-2);border-left:4px solid var(--accent);border-radius:0 12px 12px 0;padding:15px 17px;font-weight:600;margin-bottom:16px;white-space:pre-line}
 .ref{font-size:.78rem;color:var(--muted);margin:-8px 0 12px}
 .opts{display:flex;flex-direction:column;gap:9px}
-.opt{width:100%;text-align:left;padding:13px 16px;border:1.5px solid var(--line);border-radius:12px;background:#fbfbf9;font:inherit;color:var(--ink);cursor:pointer;display:flex;gap:10px;transition:.12s}
-.opt:hover:not(:disabled){border-color:var(--accent);background:#f3f8f7;transform:translateX(3px)}
+.opt{width:100%;text-align:left;padding:13px 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--opt);font:inherit;color:var(--ink);cursor:pointer;display:flex;gap:10px;transition:.12s}
+.opt:hover:not(:disabled){border-color:var(--accent);background:var(--opt-h);transform:translateX(3px)}
 .opt .k{font-weight:700;min-width:22px}
 .opt:disabled{cursor:default}
-.opt.ok{background:var(--ok-bg);border-color:var(--ok);color:#1d5b3a;font-weight:600}
-.opt.bad{background:var(--bad-bg);border-color:var(--bad);color:#7a2525}
+.opt.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok-ink);font-weight:600}
+.opt.bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad-ink)}
 .fb{margin-top:14px;padding:12px 15px;border-radius:12px;font-weight:600}
-.fb.ok{background:var(--ok-bg);color:#1d5b3a} .fb.bad{background:var(--bad-bg);color:#7a2525} .fb.na{background:var(--warn-bg);color:#7a5a00}
+.fb.ok{background:var(--ok-bg);color:var(--ok-ink)} .fb.bad{background:var(--bad-bg);color:var(--bad-ink)} .fb.na{background:var(--warn-bg);color:var(--warn-ink)}
 .fb .note{font-weight:400;margin-top:6px;font-size:.92rem;color:var(--ink)}
 .free{margin-top:4px}
 .reveal{background:var(--warn-bg);border-radius:12px;padding:12px 15px;margin-top:12px}
 .selfg{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
 .nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
 .grid{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px;border-top:1px dashed var(--line);padding-top:14px}
-.grid button{width:36px;height:32px;border-radius:8px;border:1.5px solid var(--line);background:#fff;font:inherit;font-size:.8rem;cursor:pointer}
-.grid button.cur{border-color:var(--accent);box-shadow:0 0 0 2px rgba(47,111,115,.25)}
+.grid button{width:36px;height:32px;border-radius:8px;border:1.5px solid var(--line);background:var(--chip);color:var(--ink);font:inherit;font-size:.8rem;cursor:pointer}
+.grid button.cur{border-color:var(--accent);box-shadow:0 0 0 2px var(--ring)}
 .grid button.o{background:var(--ok-bg);border-color:var(--ok)}
 .grid button.x{background:var(--bad-bg);border-color:var(--bad)}
-.grid button.v{background:var(--warn-bg);border-color:#e0c060}
+.grid button.v{background:var(--warn-bg);border-color:var(--warn-line)}
 .result{text-align:center}
 .result .big{font-size:2.6rem;font-weight:700;color:var(--accent)}
 .hint{font-size:.78rem;color:var(--muted);text-align:center;margin-top:12px}
 @media(max-width:560px){.card{padding:18px 16px}.btn-nav{min-width:0;flex:1}.row{flex-wrap:wrap}}
 </style>
+<script>(function(){var t=null;try{t=localStorage.getItem('qtth-theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})();</script>
 </head>
 <body>
+<button class="theme" id="theme" title="Đổi giao diện sáng / tối (phím T)"></button>
 <div class="wrap">
   <header>
     <div class="logo">📘</div>
@@ -106,7 +124,7 @@ select:focus,input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 
       <button class="btn btn-nav" id="next">Câu tiếp →</button>
     </div>
     <div class="grid" id="grid"></div>
-    <p class="hint">Phím tắt: A/B/C/D hoặc 1–4 để chọn đáp án, ← → để chuyển câu</p>
+    <p class="hint">Phím tắt: A/B/C/D hoặc 1–4 để chọn đáp án, ← → để chuyển câu, T để đổi sáng/tối</p>
   </section>
 
   <section class="card hidden result" id="result">
@@ -240,6 +258,11 @@ document.addEventListener('keydown', e=>{
   else { const k = '1234'.indexOf(e.key)>=0 ? '1234'.indexOf(e.key) : 'abcd'.indexOf(e.key.toLowerCase());
     const q=qs[cur]; if(k>=0 && !q.f && k<q.o.length) choose(k); }
 });
+function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('qtth-theme',t)}catch(e){}
+  $('theme').textContent = t==='dark' ? '☀️ Sáng' : '🌙 Tối';}
+$('theme').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+document.addEventListener('keydown',e=>{ if((e.key==='t'||e.key==='T') && !/INPUT|SELECT/.test(e.target.tagName)) $('theme').click(); });
+setTheme(document.documentElement.dataset.theme);
 fillBanks();
 </script>
 </body>
